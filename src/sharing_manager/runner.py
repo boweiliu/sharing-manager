@@ -6,7 +6,7 @@ Services run from /home/user/workspace (the repo root). Conventions:
   ``SHARING_MANAGER_DATA_DIR``), so a throwaway instance can run against a copy.
 - Policy and registry inputs are read from ``INPUT_DIR`` (``data``, or
   ``SHARING_MANAGER_INPUT_DIR``). Every instance manages only the machine it runs on.
-- Listen port: ``PORT`` (8082, or ``SHARING_MANAGER_PORT``), bound to loopback.
+- Listen port: ``PORT`` (8503, or ``SHARING_MANAGER_PORT``), bound to loopback.
 
 This is a synchronous Flask app served by the threaded Werkzeug server. The app owns
 its own browser origin (the forwarder routes ``http://sharing-manager.<workspace-host>/``
@@ -38,7 +38,7 @@ from werkzeug.serving import run_simple
 from sharing_manager.store import GrantEditError, SharingStore, revision
 
 DATA_DIR = Path(os.environ.get("SHARING_MANAGER_DATA_DIR", "data/.apps/sharing-manager"))
-PORT = int(os.environ.get("SHARING_MANAGER_PORT", "8082"))
+PORT = int(os.environ.get("SHARING_MANAGER_PORT", "8503"))
 # Which machine this copy manages, shown in the page header: SHARING_MANAGER_MACHINE_NAME, or the
 # one-line file ``machine-name`` in the app's data folder (which keeps the supervisord program identical everywhere).
 MACHINE_NAME = os.environ.get("SHARING_MANAGER_MACHINE_NAME", "")

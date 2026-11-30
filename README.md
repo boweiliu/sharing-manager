@@ -12,7 +12,7 @@ Taken from the Sharing app in the fresh087 workspace (`system/apps/sharing_manag
 
 Adds and removals use the gateway's grants parser and lock, check the displayed revision, keep other scopes and unknown fields, and replace the policy atomically. Originals are kept under `data/.apps/sharing-manager/history/`; raw source snapshots and their paths under `source/`. The page links to the underlying TOML (`/raw`).
 
-Environment: `SHARING_MANAGER_PORT` (8082, loopback), `SHARING_MANAGER_DATA_DIR`, `SHARING_MANAGER_INPUT_DIR` (default `data`; any other directory makes an isolated copy that blocks agent changes), `SHARING_MANAGER_MACHINE_NAME`.
+Environment: `SHARING_MANAGER_PORT` (8503, loopback), `SHARING_MANAGER_DATA_DIR`, `SHARING_MANAGER_INPUT_DIR` (default `data`; any other directory makes an isolated copy that blocks agent changes), `SHARING_MANAGER_MACHINE_NAME`.
 
 ## Running and updating
 

@@ -89,7 +89,7 @@ def synchronize(fetch=True):
         healthy = False
         for _ in range(20):
             try:
-                with urllib.request.urlopen("http://127.0.0.1:8082/health", timeout=5) as response:
+                with urllib.request.urlopen("http://127.0.0.1:8503/health", timeout=5) as response:
                     healthy = json.load(response) == {"status": "ok"}
             except OSError:
                 healthy = False
